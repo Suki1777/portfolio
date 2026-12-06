@@ -1,0 +1,89 @@
+/* 自托管字体：Fredoka（字标/标题）+ Nunito（正文），均为静态子集、只含拉丁字符。中文由系统字体渲染，页面不再请求 Google Fonts。 */
+@font-face{
+  font-family:'Fredoka';
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url('../fonts/fredoka-500.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Fredoka';
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url('../fonts/fredoka-600.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Fredoka';
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url('../fonts/fredoka-700.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Nunito';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url('../fonts/nunito-400.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Nunito';
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url('../fonts/nunito-600.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Nunito';
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url('../fonts/nunito-700.woff2') format('woff2');
+}
+
+/* 简历页（resume.html）用的两款 */
+@font-face{
+  font-family:'Instrument Serif';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url('../fonts/instrument-serif-400-normal.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Instrument Serif';
+  font-style:italic;
+  font-weight:400;
+  font-display:swap;
+  src:url('../fonts/instrument-serif-400-italic.woff2') format('woff2');
+}
+
+/* 简历页正文 */
+@font-face{
+  font-family:'Inter Tight';
+  font-style:normal;
+  font-weight:300;
+  font-display:swap;
+  src:url('../fonts/inter-tight-300.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Inter Tight';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url('../fonts/inter-tight-400.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Inter Tight';
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url('../fonts/inter-tight-500.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Inter Tight';
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url('../fonts/inter-tight-600.woff2') format('woff2');
+}

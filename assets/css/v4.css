@@ -186,7 +186,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   transition:transform .42s var(--ease),filter .42s;
   filter:drop-shadow(0 .9cqw 1.2cqw rgba(90,70,40,.32));
 }
-.bucket svg{width:100%;height:auto;display:block;overflow:visible}
+.bucket svg,.bucket__art{width:100%;height:auto;display:block;overflow:visible}
+.bucket__art{aspect-ratio:733/620;object-fit:contain}
 .bucket:nth-child(1){--c1:#EF5A3C;--c2:#C63E24;--c3:#FF8E74}
 .bucket:nth-child(2){--c1:#386FCB;--c2:#234C9B;--c3:#7AA4EA}
 .bucket:nth-child(3){--c1:#EFA02B;--c2:#C37A15;--c3:#FFC96A}
@@ -631,10 +632,34 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 
 
-/* ---------- 精选作品：推文卡更紧凑 ---------- */
-.work--article{aspect-ratio:1/1;padding:15px}
-.work--article .no{font-size:34px}
-.work--article .t{font-size:14px;max-width:16ch}
+/* ---------- 精选作品：推文卡（封面 + 技能标签） ---------- */
+.work--article{
+  aspect-ratio:auto !important;padding:0;display:flex;flex-direction:column;
+  justify-content:flex-start;background:#FFFDF6;cursor:pointer;
+}
+.work--article .cover{
+  width:100%;aspect-ratio:2.35/1;object-fit:cover;display:block;background:#EDE6D8;
+  transition:transform .9s var(--ease);
+}
+.work--article:hover .cover{transform:scale(1.03)}
+.work--article .body{
+  padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1;
+  background:
+    radial-gradient(120% 90% at 12% 8%,#FFFDF6,rgba(255,253,246,0) 60%),
+    linear-gradient(160deg,#EDF2E2,#DDE6CE);
+}
+.work--article:nth-child(3n+2) .body{
+  background:
+    radial-gradient(120% 90% at 12% 8%,#FFFDF6,rgba(255,253,246,0) 60%),
+    linear-gradient(160deg,#F6ECDA,#EBDCC2);
+}
+.work--article .no{font-family:var(--f-round);font-size:13px;letter-spacing:.18em;color:#7C8F5E;line-height:1}
+.work--article .t{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:600}
+.work--article .real{
+  font-size:12px;line-height:1.55;color:var(--ink-2);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.work--article .go{margin-top:auto;padding-top:8px;font-size:12px;letter-spacing:.12em;color:var(--ink);text-transform:none}
 @media (max-width:900px){
 
 }
@@ -642,8 +667,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* =========================================================
    v5：参考形象（绿发小画家 / 紫帽小黑猫 / 奶油颜料桶）
    ========================================================= */
-.buckets{left:16.2cqw;right:4cqw;bottom:8.4cqw;gap:1.2cqw;align-items:flex-end}
-.bucket{width:18.6cqw;background:none;border-radius:0}
+.buckets{left:15.4cqw;right:4cqw;bottom:10.2cqw;gap:1.1cqw;align-items:flex-end}
+.bucket{width:19.2cqw;background:none;border-radius:0}
 .bucket svg{filter:none}
 .bucket[data-part="projects"]{--paint:#BEDB73;--paint2:#C9A9E6}
 .bucket[data-part="works"]{--paint:#C3A6E8;--paint2:#A8D8C8}

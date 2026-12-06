@@ -22,9 +22,9 @@
 <meta name="twitter:description" content="非遗数字化、内容策划、视觉表达：核心项目、精选作品、幕后与现场。">
 <meta name="twitter:image" content="https://portfolio-xushiqi.netlify.app/assets/img/og-cover.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23EE5A3A'/%3E%3Ccircle cx='16' cy='14' r='5' fill='%23FFD84D'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/fredoka-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/v4.css">
 </head>
 <body>
@@ -52,152 +52,22 @@
       <!-- 四个油漆桶 -->
       <div class="buckets" role="group" aria-label="四个画幅">
         <button class="bucket" data-part="projects" data-color="#BEDB73" aria-label="核心项目">
-          <svg viewBox="0 0 220 260" aria-hidden="true" class="bucket__art">
-            <defs>
-              <linearGradient id="pailP" x1=".1" y1="0" x2=".95" y2="1">
-                <stop offset="0" stop-color="#FFFCF2"/><stop offset=".5" stop-color="#FBF2DE"/><stop offset="1" stop-color="#EFE2C6"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="110" cy="244" rx="72" ry="12" fill="#6B5230" opacity=".16" filter="url(#b6)"/>
-            <path d="M40 92h140l-15 142c-1 8-7 12-15 12H70c-8 0-14-4-15-12z" fill="url(#pailP)" stroke="#40342A" stroke-width="4.5" stroke-linejoin="round"/>
-            <path d="M56 104c1 40 4 80 6 112" stroke="#fff" stroke-width="10" opacity=".65" fill="none"/>
-            <ellipse cx="110" cy="92" rx="70" ry="15" fill="#F3E7CD" stroke="#40342A" stroke-width="4.5"/>
-            <ellipse cx="110" cy="92" rx="58" ry="10.5" fill="var(--paint)"/>
-            <ellipse cx="110" cy="92" rx="58" ry="10.5" fill="#000" opacity=".07"/>
-            <path d="M36 80c10-38 38-56 74-56s64 18 74 56" fill="none" stroke="#40342A" stroke-width="9" stroke-linecap="round"/>
-            <path d="M36 80c10-38 38-56 74-56s64 18 74 56" fill="none" stroke="#C9C2B4" stroke-width="4.6" stroke-linecap="round"/>
-            <ellipse cx="96" cy="88" rx="20" ry="4.4" fill="#fff" opacity=".5"/>
-            <!-- 颜料流挂 -->
-            <path d="M48 84c6 8 18 12 30 12 8 0 12 6 20 6s12-6 20-6c12 0 24-4 30-12 4 10 0 18-8 20-8 2-14-4-22-2-8 2-14 8-22 8s-14-6-22-8c-8-2-14 4-22 2-8-2-12-10-8-20z" fill="var(--paint)" stroke="#40342A" stroke-width="3.4" stroke-linejoin="round"/>
-            <path d="M42 92c14 9 30 12 46 9 6-1 10 4 9 10-1 7-8 11-14 8-5-2-6-8-3-12-16 8-34 9-50 3z" fill="var(--paint)" stroke="#40342A" stroke-width="3.6" stroke-linejoin="round"/>
-            <path d="M152 96c10-2 16 3 14 10-2 8-10 12-16 8-5-4-3-12 2-18z" fill="var(--paint)" stroke="#40342A" stroke-width="3.6"/>
-            <path d="M124 106c7 2 10 8 8 16-2 9-9 14-13 10-4-5-1-18 5-26z" fill="var(--paint)" stroke="#40342A" stroke-width="3.6"/>
-            <path d="M78 104c5 3 7 9 5 15-2 5-7 7-9 4-2-4 0-12 4-19z" fill="var(--paint)" stroke="#40342A" stroke-width="3.4"/>
-            <!-- 星星挂饰 -->
-            <path d="M34 84v14" stroke="#40342A" stroke-width="3" stroke-linecap="round"/>
-            <path d="M34 124l6.6 13.4 14.8 2.2-10.7 10.4 2.5 14.8-13.2-7-13.2 7 2.5-14.8L13.6 139.6l14.8-2.2z" fill="#F7E3A6" stroke="#40342A" stroke-width="3.4" stroke-linejoin="round" transform="translate(0,8) scale(.86) translate(6,4)"/>
-            <!-- 颜面 -->
-            <ellipse cx="88" cy="150" rx="11" ry="12" fill="#40342A"/>
-            <ellipse cx="132" cy="150" rx="11" ry="12" fill="#40342A"/>
-            <path d="M77 148c7-6 16-6 22 1-3 3-7 5-11 5s-8-2-11-6z" fill="#40342A"/>
-            <path d="M121 148c7-6 16-6 22 1-3 3-7 5-11 5s-8-2-11-6z" fill="#40342A"/>
-            <circle cx="84" cy="154" r="2.6" fill="#FFF8EA"/>
-            <circle cx="128" cy="154" r="2.6" fill="#FFF8EA"/>
-            <ellipse cx="72" cy="166" rx="9" ry="5" fill="#F3A79E" opacity=".55"/>
-            <ellipse cx="148" cy="166" rx="9" ry="5" fill="#F3A79E" opacity=".55"/>
-            <path d="M104 168c2.5 3.4 5.5 5 8 5s5.5-1.6 8-5" stroke="#40342A" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <!-- 斑点与数字 -->
-            <ellipse cx="74" cy="196" rx="15" ry="9" fill="var(--paint2)" opacity=".55"/>
-            <ellipse cx="150" cy="208" rx="12" ry="8" fill="var(--paint)" opacity=".45"/>
-            <ellipse cx="120" cy="218" rx="9" ry="5.5" fill="var(--paint2)" opacity=".5"/>
-            <!-- 颜料池 -->
-            <path d="M44 236c14-10 34-13 52-11 12 1 18 7 30 6 14-1 26-8 44-3 8 2 10 7 4 10-12 6-34 9-56 9-26 0-56-2-74-11z" fill="var(--paint)" opacity=".9" stroke="#40342A" stroke-width="3.6" stroke-linejoin="round"/>
-          </svg>
+          <img class="bucket__art" src="assets/img/buckets/bucket-projects.webp" alt="" width="733" height="620" loading="eager" decoding="async">
           <span class="bucket__cap">核心项目</span>
         </button>
 
         <button class="bucket" data-part="works" data-color="#C9A9E6" aria-label="精选作品">
-          <svg viewBox="0 0 220 260" aria-hidden="true" class="bucket__art">
-            <ellipse cx="110" cy="244" rx="72" ry="12" fill="#6B5230" opacity=".16" filter="url(#b6)"/>
-            <path d="M40 92h140l-15 142c-1 8-7 12-15 12H70c-8 0-14-4-15-12z" fill="url(#pailP)" stroke="#40342A" stroke-width="4.5" stroke-linejoin="round"/>
-            <path d="M56 104c1 40 4 80 6 112" stroke="#fff" stroke-width="10" opacity=".65" fill="none"/>
-            <ellipse cx="110" cy="92" rx="70" ry="15" fill="#F3E7CD" stroke="#40342A" stroke-width="4.5"/>
-            <ellipse cx="110" cy="92" rx="58" ry="10.5" fill="var(--paint)"/>
-            <ellipse cx="110" cy="92" rx="58" ry="10.5" fill="#000" opacity=".07"/>
-            <path d="M36 80c10-38 38-56 74-56s64 18 74 56" fill="none" stroke="#40342A" stroke-width="9" stroke-linecap="round"/>
-            <path d="M36 80c10-38 38-56 74-56s64 18 74 56" fill="none" stroke="#C9C2B4" stroke-width="4.6" stroke-linecap="round"/>
-            <ellipse cx="96" cy="88" rx="20" ry="4.4" fill="#fff" opacity=".5"/>
-            <path d="M48 84c6 8 18 12 30 12 8 0 12 6 20 6s12-6 20-6c12 0 24-4 30-12 4 10 0 18-8 20-8 2-14-4-22-2-8 2-14 8-22 8s-14-6-22-8c-8-2-14 4-22 2-8-2-12-10-8-20z" fill="var(--paint)" stroke="#40342A" stroke-width="3.4" stroke-linejoin="round"/>
-            <path d="M42 92c14 9 30 12 46 9 6-1 10 4 9 10-1 7-8 11-14 8-5-2-6-8-3-12-16 8-34 9-50 3z" fill="var(--paint)" stroke="#40342A" stroke-width="3.6" stroke-linejoin="round"/>
-            <path d="M152 96c10-2 16 3 14 10-2 8-10 12-16 8-5-4-3-12 2-18z" fill="var(--paint)" stroke="#40342A" stroke-width="3.6"/>
-            <path d="M124 106c7 2 10 8 8 16-2 9-9 14-13 10-4-5-1-18 5-26z" fill="var(--paint)" stroke="#40342A" stroke-width="3.6"/>
-            <path d="M78 104c5 3 7 9 5 15-2 5-7 7-9 4-2-4 0-12 4-19z" fill="var(--paint)" stroke="#40342A" stroke-width="3.4"/>
-            <path d="M34 84v14" stroke="#40342A" stroke-width="3" stroke-linecap="round"/>
-            <path d="M34 124l6.6 13.4 14.8 2.2-10.7 10.4 2.5 14.8-13.2-7-13.2 7 2.5-14.8L13.6 139.6l14.8-2.2z" fill="#F7E3A6" stroke="#40342A" stroke-width="3.4" stroke-linejoin="round" transform="translate(0,8) scale(.86) translate(6,4)"/>
-            <ellipse cx="88" cy="150" rx="11" ry="12" fill="#40342A"/>
-            <ellipse cx="132" cy="150" rx="11" ry="12" fill="#40342A"/>
-            <path d="M77 148c7-6 16-6 22 1-3 3-7 5-11 5s-8-2-11-6z" fill="#40342A"/>
-            <path d="M121 148c7-6 16-6 22 1-3 3-7 5-11 5s-8-2-11-6z" fill="#40342A"/>
-            <circle cx="84" cy="154" r="2.6" fill="#FFF8EA"/>
-            <circle cx="128" cy="154" r="2.6" fill="#FFF8EA"/>
-            <ellipse cx="72" cy="166" rx="9" ry="5" fill="#F3A79E" opacity=".55"/>
-            <ellipse cx="148" cy="166" rx="9" ry="5" fill="#F3A79E" opacity=".55"/>
-            <path d="M104 168c2.5 3.4 5.5 5 8 5s5.5-1.6 8-5" stroke="#40342A" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <ellipse cx="74" cy="196" rx="15" ry="9" fill="var(--paint2)" opacity=".55"/>
-            <ellipse cx="150" cy="208" rx="12" ry="8" fill="var(--paint)" opacity=".45"/>
-            <ellipse cx="120" cy="218" rx="9" ry="5.5" fill="var(--paint2)" opacity=".5"/>
-            <path d="M44 236c14-10 34-13 52-11 12 1 18 7 30 6 14-1 26-8 44-3 8 2 10 7 4 10-12 6-34 9-56 9-26 0-56-2-74-11z" fill="var(--paint)" opacity=".9" stroke="#40342A" stroke-width="3.6" stroke-linejoin="round"/>
-          </svg>
+          <img class="bucket__art" src="assets/img/buckets/bucket-works.webp" alt="" width="733" height="620" loading="eager" decoding="async">
           <span class="bucket__cap">精选作品</span>
         </button>
 
         <button class="bucket" data-part="behind" data-color="#F3D77A" aria-label="幕后与现场">
-          <svg viewBox="0 0 220 260" aria-hidden="true" class="bucket__art">
-            <ellipse cx="110" cy="244" rx="72" ry="12" fill="#6B5230" opacity=".16" filter="url(#b6)"/>
-            <path d="M40 92h140l-15 142c-1 8-7 12-15 12H70c-8 0-14-4-15-12z" fill="url(#pailP)" stroke="#40342A" stroke-width="4.5" stroke-linejoin="round"/>
-            <path d="M56 104c1 40 4 80 6 112" stroke="#fff" stroke-width="10" opacity=".65" fill="none"/>
-            <ellipse cx="110" cy="92" rx="70" ry="15" fill="#F3E7CD" stroke="#40342A" stroke-width="4.5"/>
-            <ellipse cx="110" cy="92" rx="58" ry="10.5" fill="var(--paint)"/>
-            <ellipse cx="110" cy="92" rx="58" ry="10.5" fill="#000" opacity=".07"/>
-            <path d="M36 80c10-38 38-56 74-56s64 18 74 56" fill="none" stroke="#40342A" stroke-width="9" stroke-linecap="round"/>
-            <path d="M36 80c10-38 38-56 74-56s64 18 74 56" fill="none" stroke="#C9C2B4" stroke-width="4.6" stroke-linecap="round"/>
-            <ellipse cx="96" cy="88" rx="20" ry="4.4" fill="#fff" opacity=".5"/>
-            <path d="M48 84c6 8 18 12 30 12 8 0 12 6 20 6s12-6 20-6c12 0 24-4 30-12 4 10 0 18-8 20-8 2-14-4-22-2-8 2-14 8-22 8s-14-6-22-8c-8-2-14 4-22 2-8-2-12-10-8-20z" fill="var(--paint)" stroke="#40342A" stroke-width="3.4" stroke-linejoin="round"/>
-            <path d="M42 92c14 9 30 12 46 9 6-1 10 4 9 10-1 7-8 11-14 8-5-2-6-8-3-12-16 8-34 9-50 3z" fill="var(--paint)" stroke="#40342A" stroke-width="3.6" stroke-linejoin="round"/>
-            <path d="M152 96c10-2 16 3 14 10-2 8-10 12-16 8-5-4-3-12 2-18z" fill="var(--paint)" stroke="#40342A" stroke-width="3.6"/>
-            <path d="M124 106c7 2 10 8 8 16-2 9-9 14-13 10-4-5-1-18 5-26z" fill="var(--paint)" stroke="#40342A" stroke-width="3.6"/>
-            <path d="M78 104c5 3 7 9 5 15-2 5-7 7-9 4-2-4 0-12 4-19z" fill="var(--paint)" stroke="#40342A" stroke-width="3.4"/>
-            <path d="M34 84v14" stroke="#40342A" stroke-width="3" stroke-linecap="round"/>
-            <path d="M34 124l6.6 13.4 14.8 2.2-10.7 10.4 2.5 14.8-13.2-7-13.2 7 2.5-14.8L13.6 139.6l14.8-2.2z" fill="#F7E3A6" stroke="#40342A" stroke-width="3.4" stroke-linejoin="round" transform="translate(0,8) scale(.86) translate(6,4)"/>
-            <ellipse cx="88" cy="150" rx="11" ry="12" fill="#40342A"/>
-            <ellipse cx="132" cy="150" rx="11" ry="12" fill="#40342A"/>
-            <path d="M77 148c7-6 16-6 22 1-3 3-7 5-11 5s-8-2-11-6z" fill="#40342A"/>
-            <path d="M121 148c7-6 16-6 22 1-3 3-7 5-11 5s-8-2-11-6z" fill="#40342A"/>
-            <circle cx="84" cy="154" r="2.6" fill="#FFF8EA"/>
-            <circle cx="128" cy="154" r="2.6" fill="#FFF8EA"/>
-            <ellipse cx="72" cy="166" rx="9" ry="5" fill="#F3A79E" opacity=".55"/>
-            <ellipse cx="148" cy="166" rx="9" ry="5" fill="#F3A79E" opacity=".55"/>
-            <path d="M104 168c2.5 3.4 5.5 5 8 5s5.5-1.6 8-5" stroke="#40342A" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <ellipse cx="74" cy="196" rx="15" ry="9" fill="var(--paint2)" opacity=".55"/>
-            <ellipse cx="150" cy="208" rx="12" ry="8" fill="var(--paint)" opacity=".45"/>
-            <ellipse cx="120" cy="218" rx="9" ry="5.5" fill="var(--paint2)" opacity=".5"/>
-            <path d="M44 236c14-10 34-13 52-11 12 1 18 7 30 6 14-1 26-8 44-3 8 2 10 7 4 10-12 6-34 9-56 9-26 0-56-2-74-11z" fill="var(--paint)" opacity=".9" stroke="#40342A" stroke-width="3.6" stroke-linejoin="round"/>
-          </svg>
+          <img class="bucket__art" src="assets/img/buckets/bucket-behind.webp" alt="" width="733" height="620" loading="eager" decoding="async">
           <span class="bucket__cap">幕后与现场</span>
         </button>
 
         <button class="bucket" data-part="about" data-color="#F3A98F" aria-label="关于我">
-          <svg viewBox="0 0 220 260" aria-hidden="true" class="bucket__art">
-            <ellipse cx="110" cy="244" rx="72" ry="12" fill="#6B5230" opacity=".16" filter="url(#b6)"/>
-            <path d="M40 92h140l-15 142c-1 8-7 12-15 12H70c-8 0-14-4-15-12z" fill="url(#pailP)" stroke="#40342A" stroke-width="4.5" stroke-linejoin="round"/>
-            <path d="M56 104c1 40 4 80 6 112" stroke="#fff" stroke-width="10" opacity=".65" fill="none"/>
-            <ellipse cx="110" cy="92" rx="70" ry="15" fill="#F3E7CD" stroke="#40342A" stroke-width="4.5"/>
-            <ellipse cx="110" cy="92" rx="58" ry="10.5" fill="var(--paint)"/>
-            <ellipse cx="110" cy="92" rx="58" ry="10.5" fill="#000" opacity=".07"/>
-            <path d="M36 80c10-38 38-56 74-56s64 18 74 56" fill="none" stroke="#40342A" stroke-width="9" stroke-linecap="round"/>
-            <path d="M36 80c10-38 38-56 74-56s64 18 74 56" fill="none" stroke="#C9C2B4" stroke-width="4.6" stroke-linecap="round"/>
-            <ellipse cx="96" cy="88" rx="20" ry="4.4" fill="#fff" opacity=".5"/>
-            <path d="M48 84c6 8 18 12 30 12 8 0 12 6 20 6s12-6 20-6c12 0 24-4 30-12 4 10 0 18-8 20-8 2-14-4-22-2-8 2-14 8-22 8s-14-6-22-8c-8-2-14 4-22 2-8-2-12-10-8-20z" fill="var(--paint)" stroke="#40342A" stroke-width="3.4" stroke-linejoin="round"/>
-            <path d="M42 92c14 9 30 12 46 9 6-1 10 4 9 10-1 7-8 11-14 8-5-2-6-8-3-12-16 8-34 9-50 3z" fill="var(--paint)" stroke="#40342A" stroke-width="3.6" stroke-linejoin="round"/>
-            <path d="M152 96c10-2 16 3 14 10-2 8-10 12-16 8-5-4-3-12 2-18z" fill="var(--paint)" stroke="#40342A" stroke-width="3.6"/>
-            <path d="M124 106c7 2 10 8 8 16-2 9-9 14-13 10-4-5-1-18 5-26z" fill="var(--paint)" stroke="#40342A" stroke-width="3.6"/>
-            <path d="M78 104c5 3 7 9 5 15-2 5-7 7-9 4-2-4 0-12 4-19z" fill="var(--paint)" stroke="#40342A" stroke-width="3.4"/>
-            <path d="M34 84v14" stroke="#40342A" stroke-width="3" stroke-linecap="round"/>
-            <path d="M34 124l6.6 13.4 14.8 2.2-10.7 10.4 2.5 14.8-13.2-7-13.2 7 2.5-14.8L13.6 139.6l14.8-2.2z" fill="#F7E3A6" stroke="#40342A" stroke-width="3.4" stroke-linejoin="round" transform="translate(0,8) scale(.86) translate(6,4)"/>
-            <ellipse cx="88" cy="150" rx="11" ry="12" fill="#40342A"/>
-            <ellipse cx="132" cy="150" rx="11" ry="12" fill="#40342A"/>
-            <path d="M77 148c7-6 16-6 22 1-3 3-7 5-11 5s-8-2-11-6z" fill="#40342A"/>
-            <path d="M121 148c7-6 16-6 22 1-3 3-7 5-11 5s-8-2-11-6z" fill="#40342A"/>
-            <circle cx="84" cy="154" r="2.6" fill="#FFF8EA"/>
-            <circle cx="128" cy="154" r="2.6" fill="#FFF8EA"/>
-            <ellipse cx="72" cy="166" rx="9" ry="5" fill="#F3A79E" opacity=".55"/>
-            <ellipse cx="148" cy="166" rx="9" ry="5" fill="#F3A79E" opacity=".55"/>
-            <path d="M104 168c2.5 3.4 5.5 5 8 5s5.5-1.6 8-5" stroke="#40342A" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <ellipse cx="74" cy="196" rx="15" ry="9" fill="var(--paint2)" opacity=".55"/>
-            <ellipse cx="150" cy="208" rx="12" ry="8" fill="var(--paint)" opacity=".45"/>
-            <ellipse cx="120" cy="218" rx="9" ry="5.5" fill="var(--paint2)" opacity=".5"/>
-            <path d="M44 236c14-10 34-13 52-11 12 1 18 7 30 6 14-1 26-8 44-3 8 2 10 7 4 10-12 6-34 9-56 9-26 0-56-2-74-11z" fill="var(--paint)" opacity=".9" stroke="#40342A" stroke-width="3.6" stroke-linejoin="round"/>
-          </svg>
+          <img class="bucket__art" src="assets/img/buckets/bucket-about.webp" alt="" width="733" height="620" loading="eager" decoding="async">
           <span class="bucket__cap">关于我</span>
         </button>
       </div>

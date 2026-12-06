@@ -19,9 +19,16 @@
       el.target = "_blank";
       el.rel = "noopener";
       el.innerHTML =
-        '<span class="no">' + String(list.length).padStart(2, "0") + "</span>" +
-        '<span class="t">' + w.title + "</span>" +
-        '<span class="go">阅读原文 ↗</span>';
+        (w.cover
+          ? '<img class="cover" src="' + w.cover + '" alt="' + (w.real || w.title) +
+            '" loading="lazy" decoding="async">'
+          : "") +
+        '<span class="body">' +
+          '<span class="no">' + String(list.length).padStart(2, "0") + "</span>" +
+          '<span class="t">' + w.title + "</span>" +
+          (w.real ? '<span class="real">' + w.real + "</span>" : "") +
+          '<span class="go">阅读原文 ↗</span>' +
+        "</span>";
     } else {
       el = document.createElement("a");
       el.className = "work";

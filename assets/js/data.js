@@ -36,17 +36,23 @@ window.WORKS = [
 
   /* ---------- 公众号推文 ---------- */
   { cat: "article", title: "活动策划与图文排版", tag: "Article",
-    href: "https://mp.weixin.qq.com/s/VWCA9Tlm4ELcL8EUyOQ91A" },
+    href: "https://mp.weixin.qq.com/s/VWCA9Tlm4ELcL8EUyOQ91A",
+    cover: "assets/img/works/article-1.webp", real: "经济学院第一届“经英领航”学生骨干培训班圆满结束" },
   { cat: "article", title: "选题构思与文案表达", tag: "Article",
-    href: "https://mp.weixin.qq.com/s/pUkU8uEz2_4iHgS4hGGItg" },
+    href: "https://mp.weixin.qq.com/s/pUkU8uEz2_4iHgS4hGGItg",
+    cover: "assets/img/works/article-2.webp", real: "校园火灾安全警示与防火知识普及" },
   { cat: "article", title: "信息组织与视觉呈现", tag: "Article",
-    href: "https://mp.weixin.qq.com/s/ruiFK4XnZzBHBtJhQsF1fA" },
+    href: "https://mp.weixin.qq.com/s/ruiFK4XnZzBHBtJhQsF1fA",
+    cover: "assets/img/works/article-3.webp", real: "经济学院举行 2024 年教职工荣休仪式" },
   { cat: "article", title: "校园活动记录", tag: "Article",
-    href: "https://mp.weixin.qq.com/s/QI58cIQx2SuW4711L7-eyQ" },
+    href: "https://mp.weixin.qq.com/s/QI58cIQx2SuW4711L7-eyQ",
+    cover: "assets/img/works/article-4.webp", real: "“瑞蛇迎春，年味拾光”——新春独特记忆作品征集" },
   { cat: "article", title: "活动预热与传播", tag: "Article",
-    href: "https://mp.weixin.qq.com/s/udaYY75DC6VrolLBK2w99g" },
+    href: "https://mp.weixin.qq.com/s/udaYY75DC6VrolLBK2w99g",
+    cover: "assets/img/works/article-5.webp", real: "经济学院春季运动会热血启航" },
   { cat: "article", title: "总结与复盘", tag: "Article",
-    href: "https://mp.weixin.qq.com/s/aYZnU7lsFt8XEdnr3EN_VA" }
+    href: "https://mp.weixin.qq.com/s/aYZnU7lsFt8XEdnr3EN_VA",
+    cover: "assets/img/works/article-6.webp", real: "叮咚，这里有一本寒假大冒险手册等待你查阅" }
 ];
 
 window.BEHIND = [
