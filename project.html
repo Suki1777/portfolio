@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>项目详情 · 徐诗淇</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/v4.css">
+</head>
+<body class="p-page">
+
+<div class="p-shell">
+  <header class="p-top">
+    <a class="brand" href="index.html">徐诗淇<i>®</i></a>
+    <nav>
+      <a href="index.html#works">精选作品</a>
+      <a href="index.html#behind">幕后与现场</a>
+      <a href="index.html#about">关于我</a>
+      <a href="resume.html">简历</a>
+    </nav>
+    <a class="p-back" href="index.html#projects">← 返回画幅</a>
+  </header>
+
+  <main id="app"></main>
+</div>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <button id="lbClose" aria-label="关闭">✕</button>
+  <button class="nav prev" id="lbPrev" aria-label="上一张">←</button>
+  <button class="nav next" id="lbNext" aria-label="下一张">→</button>
+  <img id="lbImg" alt=""/>
+  <figcaption><span id="lbCount"></span> <b id="lbCap"></b></figcaption>
+</div>
+
+<script src="assets/js/projects.js"></script>
+<script>
+(function () {
+  var id = (new URLSearchParams(location.search)).get("p") || "shadeng";
+  var P = window.PROJECTS[id] || window.PROJECTS.shadeng;
+  var app = document.getElementById("app");
+
+  var esc = function (t) { return String(t == null ? "" : t); };
+
+  var coverHtml = P.cover
+    ? '<figure class="p-cover"><img src="' + P.cover + '" alt="' + esc(P.title) + ' 项目封面"/></figure>'
+    : '<figure class="p-cover p-cover--graphic"><div class="g-in">' +
+      '<div class="g-k">Dataset</div><div class="g-t">' + esc(P.en) + '</div>' +
+      '<div class="g-flow"><span>AUDIO</span><span>TEXT</span><span>ALIGN</span></div></div></figure>';
+
+  var metaHtml = P.meta.map(function (m) {
+    return '<dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd>';
+  }).join("");
+
+  var tocHtml = P.sections.map(function (s) {
+    return '<a href="#s' + s.n + '"><i>' + s.n + '</i>' + esc(s.title) + '</a>';
+  }).join("");
+
+  var secHtml = P.sections.map(function (s) {
+    var parts = ['<div class="p-sec__body">' + s.html];
+    if (s.steps) {
+      parts.push('<div class="steps">' + s.steps.map(function (st) {
+        return '<div class="step"><em>' + esc(st[0]) + '</em><b>' + esc(st[1]) + '</b><span>' + esc(st[2]) + '</span></div>';
+      }).join("") + '</div>');
+    }
+    if (s.gal) {
+      parts.push('<div class="gal">' + s.gal.map(function (g) {
+        return '<button class="gal__i ' + (g[2] || "") + '" data-full="' + g[0] + '" data-cap="' + esc(g[1]) + '">' +
+          '<img src="' + g[0] + '" alt="' + esc(g[1]) + '" loading="lazy"/></button>';
+      }).join("") + '</div>');
+    }
+    parts.push('</div>');
+    return '<section class="p-sec" id="s' + s.n + '"><div class="p-sec__head"><h2><i>' + s.n + '</i>' + esc(s.title) + '</h2></div>' + parts.join("") + '</section>';
+  }).join("");
+
+  var nextHtml = P.next
+    ? '<div class="p-next"><span>下一个项目</span><a href="project.html?p=' + P.next.id + '">' +
+      esc(P.next.title) + '<i class="go">→</i></a></div>'
+    : '<div class="p-next"><span>回到画幅</span><a href="index.html#projects">← 返回</a></div>';
+
+  app.innerHTML =
+    '<section class="p-hero">' +
+      '<div><span class="badge">' + esc(P.badge) + '</span>' +
+      '<h1>' + esc(P.title) + '</h1>' +
+      '<p class="sub">' + esc(P.subtitle) + '</p>' +
+      '<p class="intro">' + esc(P.intro) + '</p></div>' +
+      '<aside class="p-meta"><dl>' + metaHtml + '</dl>' +
+      '<div class="mt"><a href="index.html#works">看精选作品</a><a href="resume.html">下载简历</a></div></aside>' +
+    '</section>' +
+    coverHtml +
+    '<section class="p-body"><nav class="p-toc">' + tocHtml + '</nav><div>' + secHtml + '</div></section>' +
+    nextHtml;
+
+  /* 目录高亮 */
+  var tocLinks = [].slice.call(document.querySelectorAll(".p-toc a"));
+  var secs = [].slice.call(document.querySelectorAll(".p-sec"));
+  function spy() {
+    var y = window.scrollY + 160, cur = secs[0];
+    secs.forEach(function (s) { if (s.offsetTop <= y) cur = s; });
+    tocLinks.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + cur.id); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); spy();
+
+  /* 灯箱 */
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"),
+      lbCap = document.getElementById("lbCap"), lbCount = document.getElementById("lbCount");
+  var shots = [].slice.call(document.querySelectorAll("[data-full]"));
+  var at = 0;
+  function show(i) {
+    if (!shots.length) return;
+    at = (i + shots.length) % shots.length;
+    lbImg.src = shots[at].getAttribute("data-full");
+    lbCap.textContent = shots[at].getAttribute("data-cap") || "";
+    lbCount.textContent = (at + 1) + " / " + shots.length;
+    lb.classList.add("on"); lb.setAttribute("aria-hidden", "false");
+    document.documentElement.style.overflow = "hidden";
+  }
+  function hide() {
+    lb.classList.remove("on"); lb.setAttribute("aria-hidden", "true");
+    document.documentElement.style.overflow = "";
+  }
+  shots.forEach(function (el, i) { el.addEventListener("click", function () { show(i); }); });
+  document.getElementById("lbClose").addEventListener("click", hide);
+  document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); show(at - 1); });
+  document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); show(at + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) hide(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("on")) return;
+    if (e.key === "Escape") hide();
+    if (e.key === "ArrowRight") show(at + 1);
+    if (e.key === "ArrowLeft") show(at - 1);
+  });
+  document.title = P.title + " · 徐诗淇 portfolio";
+})();
+</script>
+</body>
+</html>
