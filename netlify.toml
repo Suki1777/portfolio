@@ -3,13 +3,13 @@
   publish = "."
   command = ""
 
-# 图片：文件名不会变，可以长缓存
+# 图片：文件名不带哈希，不能长缓存，否则换图后老访客看不到新版
 [[headers]]
   for = "/assets/img/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=3600, must-revalidate"
 
-# CSS / JS：改动后浏览器要能拿到新版，只缓存 1 小时并回源校验
+# CSS / JS：同样 1 小时回源校验，改动后最迟一小时内全量生效
 [[headers]]
   for = "/assets/css/*"
   [headers.values]
@@ -19,6 +19,12 @@
   for = "/assets/js/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, must-revalidate"
+
+# HTML 不缓存，保证每次拿到最新页面
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/*"
