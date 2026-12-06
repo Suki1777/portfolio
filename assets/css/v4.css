@@ -779,6 +779,34 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   .pcard,.work,.behind figure,.abox{animation:none!important}
 }
 
+/* 窄屏走位：左右各走一趟，带弧线、有一次转身（cqw 在这里约 3.6px，幅度要放大） */
+@keyframes patrolM{
+  0%{translate:-12% 0}
+  6%{translate:-9% -4px}
+  16%{translate:0 -9px}
+  26%{translate:9% -5px}
+  32%{translate:12% 0}
+  38%{translate:12% 0}
+  44%{translate:10.5% -3px}
+  60%{translate:1% -8px}
+  74%{translate:-8% -6px}
+  86%{translate:-11.6% 0}
+  92%,100%{translate:-12% 0}
+}
+@keyframes girlTurnM{
+  0%,30%{transform:scaleX(-1)}
+  33%,100%{transform:scaleX(1)}
+}
+@keyframes catLoopM{
+  0%{transform:translate(-7vw,0) scaleX(-1) scale(.95) rotate(-3deg)}
+  22%{transform:translate(-1vw,4px) scaleX(-1) scale(1) rotate(0)}
+  43%{transform:translate(7vw,0) scaleX(1) scale(.95) rotate(3deg)}
+  52%{transform:translate(7vw,2px) scaleX(1) scale(.95) rotate(3deg)}
+  75%{transform:translate(0,4px) scaleX(1) scale(1) rotate(0)}
+  100%{transform:translate(-7vw,0) scaleX(-1) scale(.95) rotate(-3deg)}
+}
+@keyframes bucketIdleM{0%,100%{translate:0 0;rotate:0}50%{translate:0 -6px;rotate:-.8deg}}
+
 /* 窄屏：角色与桶排成竖版 */
 @media (max-width:900px){
   .cast{display:flex;flex-direction:column;padding:0 16px 42px}
@@ -786,15 +814,24 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:8px}
   .bucket{width:100%}
   .bucket__cap{font-size:13px;bottom:auto}
-  .walkway{order:1;position:relative;left:auto;bottom:auto;width:100%;height:clamp(176px,50vw,236px);
-    margin:0 0 2px;transform:none;animation:none}
-  .walkway .girl{left:50%;bottom:0;width:min(26vw,122px);margin-left:calc(min(26vw,122px) / -2)}
-  .walkway .cat{left:50%;bottom:0;width:min(13vw,60px);margin-left:calc(min(13vw,60px) / -2);
-    animation:catLoop 22s cubic-bezier(.5,0,.5,1) infinite}
-}
+
+  .walkway{order:1;position:relative;left:auto;bottom:auto;width:100%;height:clamp(190px,52vw,250px);
+    margin:0 0 2px;transform:none;translate:0 0;
+    animation:patrolM 18s cubic-bezier(.45,0,.55,1) infinite}
+  .walkway .girl{left:50%;bottom:0;width:min(27vw,126px);margin-left:calc(min(27vw,126px) / -2);
+    animation:stroll 3.4s ease-in-out infinite}
+  .girl__flip{animation:girlTurnM 18s linear infinite}
+  .walkway .girl{z-index:1}
+  .walkway .cat{left:50%;bottom:0;width:min(15vw,68px);margin-left:calc(min(15vw,68px) / -2);
+    z-index:2;animation:catLoopM 11s cubic-bezier(.5,0,.5,1) infinite}
+  .walkway .cat svg,.walkway .cat img{animation:catBob 1.15s ease-in-out infinite}
+
+  .bucket__art{animation:bucketIdleM 6s ease-in-out infinite}
+  .bucket:nth-child(2) .bucket__art{animation-delay:-1.6s}
+  .bucket:nth-child(3) .bucket__art{animation-delay:-3s}
+  .bucket:nth-child(4) .bucket__art{animation-delay:-4.6s}
 }
 
-/* 尊重减少动效偏好：静止在起始位置 */
 @media (prefers-reduced-motion:reduce){
   .walkway,.walkway .girl,.girl__flip,.walkway .cat,.walkway .cat svg,.walkway .cat img,.bucket,.bucket__art{animation:none}
 }
@@ -809,3 +846,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 /* 画幅打开时隐藏首页顶栏（画幅自带标题与关闭） */
 body:has(.canvas.on) .bar{visibility:hidden}
+
+/* 减少动态效果：放在文件最后，覆盖以上所有动画（含窄屏走位与位图抖动） */
+@media (prefers-reduced-motion:reduce){
+  .walkway,.walkway .girl,.girl__flip,.walkway .cat,.walkway .cat svg,.walkway .cat img,
+  .bucket,.bucket__art,.pcard,.work,.behind figure,.abox,.step,.gal__i,
+  .p-hero > div > *,.p-hero .p-meta,.p-cover,.p-sec,.p-next{
+    animation:none!important;transition:none!important
+  }
+  .reveal{opacity:1;translate:0 0}
+}
