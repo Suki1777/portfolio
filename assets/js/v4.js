@@ -200,6 +200,61 @@
     if (e.key === "ArrowRight") showLb(lbIndex + 1);
   });
 
+  /* ---------------- 指针视差（桌面、克制的 ±6px） ---------------- */
+  (function parallax() {
+    var stage = document.querySelector(".stage");
+    var row = stage && stage.querySelector(".buckets");
+    if (!stage || !row) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(hover: none)").matches) return;
+
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+    function tick() {
+      cx += (tx - cx) * 0.10;
+      cy += (ty - cy) * 0.10;
+      row.style.transform = "translate3d(" + cx.toFixed(2) + "px," + cy.toFixed(2) + "px,0)";
+      if (Math.abs(tx - cx) > 0.08 || Math.abs(ty - cy) > 0.08) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = null;
+        if (!tx && !ty) row.style.transform = "";
+      }
+    }
+    stage.addEventListener("pointermove", function (e) {
+      var r = stage.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * -9;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * -5;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    stage.addEventListener("pointerleave", function () {
+      tx = 0; ty = 0;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+  })();
+
+  /* ---------------- 画幅内容分批入场 ---------------- */
+  (function stagger() {
+    var canvas = document.querySelector(".canvas");
+    if (!canvas) return;
+    var fired = false;
+    canvas.addEventListener("animationend", function (e) {
+      if (e.target !== canvas) return;
+      if (!canvas.classList.contains("on")) return;
+      if (e.animationName !== "veilin" || fired) return;
+      fired = true;
+      var items = canvas.querySelectorAll(".pcard, .work, .behind figure, .abox");
+      items.forEach(function (el, i) {
+        el.style.animation = "none";
+        void el.offsetWidth;
+        el.style.animation = "cardIn .5s cubic-bezier(.22,.8,.3,1) both";
+        el.style.animationDelay = Math.min(i * 45, 420) + "ms";
+      });
+    });
+    canvas.addEventListener("transitionend", function () {
+      if (!canvas.classList.contains("on")) fired = false;
+    });
+  })();
+
   /* ---------------- 简历注入 ---------------- */
   document.querySelectorAll("[data-resume]").forEach(function (el) {
     if (!window.RESUME_HTML) return;

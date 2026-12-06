@@ -6,10 +6,8 @@
 <title>简历 · 徐诗淇</title>
 <meta name="description" content="徐诗淇的简历：数字经济专业，运营 / 产品方向求职。项目经历、实践经历、技能与荣誉。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FBFAF5'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%235E7A4B'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261207">
+<link rel="stylesheet" href="assets/css/style.css?v=20261207">
 </head>
 <body>
 
@@ -36,9 +34,12 @@
       返回首页
     </a>
     <div style="display:flex;align-items:center;gap:16px">
-      <span class="hint">建议使用 Chrome 打印为 PDF（A4）</span>
-      <button class="btn btn--sm" onclick="window.print()">打印 / 保存 PDF
+      <span class="hint">A4 一页 · 也可以直接下载 PDF</span>
+      <a class="btn btn--sm btn--ghost" href="assets/pdf/xushiqi-resume.pdf" download="徐诗淇-简历.pdf">下载 PDF
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v9m0 0 3.2-3.2M8 11 4.8 7.8M3 13.5h10"/></svg>
+      </a>
+      <button class="btn btn--sm" onclick="window.print()">打印 / 保存 PDF
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2H4v12h8V2ZM8 5v5m0 0 2-2m-2 2L6 8"/></svg>
       </button>
     </div>
   </div>
@@ -47,7 +48,7 @@
 
 </main>
 
-<script src="assets/js/resume-frag.js"></script>
+<script src="assets/js/resume-frag.js?v=20261207"></script>
 <script>
   document.querySelectorAll("[data-resume]").forEach(function (el) {
     if (window.RESUME_HTML) el.innerHTML = window.RESUME_HTML;

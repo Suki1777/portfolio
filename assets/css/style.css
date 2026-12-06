@@ -101,7 +101,7 @@ body::after{
   box-shadow:0 1px 0 var(--line-soft);
 }
 .brand{display:flex;align-items:baseline;gap:2px;font-family:var(--font-serif);font-size:20px;letter-spacing:.06em;flex:none}
-.brand sup{font-family:var(--font-sans);font-size:9px;transform:translateY(-2px);color:var(--accent);letter-spacing:0}
+.brand sup{font-family:var(--font-sans);font-size:9px;transform:translateY(-2px);color:#4F6A3E;letter-spacing:0}
 .nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
 .nav-links a{
   position:relative;font-size:12.5px;letter-spacing:.06em;color:var(--ink-soft);
@@ -555,27 +555,74 @@ body::after{
 }
 .sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;border-bottom:2px solid var(--ink);padding-bottom:18px;flex-wrap:wrap}
 .sheet-head h1{font-family:var(--font-serif);font-size:clamp(30px,4vw,42px);font-weight:400;line-height:1.1;letter-spacing:.02em}
-.sheet-head .role{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.sheet-head .role{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#6E6A5C;margin-top:8px}
 .sheet-head .contact{font-size:12px;text-align:right;line-height:1.9;color:var(--ink-soft)}
 .sheet section{margin-top:26px}
-.sheet h2{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-deep);border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-weight:600}
+.sheet h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-deep);border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-weight:600}
 .sheet .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .sheet .row b{font-weight:600;font-size:14.5px}
-.sheet .row span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.sheet .row span{font-size:12px;color:#6E6A5C;letter-spacing:.04em}
 .sheet p,.sheet li{font-size:12.8px;line-height:1.85;color:var(--ink-soft)}
 .sheet li{position:relative;padding-left:14px;margin-bottom:4px}
 .sheet li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
 .sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 .sheet .kv{display:grid;grid-template-columns:86px 1fr;gap:4px 12px;font-size:12.8px}
-.sheet .kv dt{color:var(--muted);letter-spacing:.06em;font-size:11.5px}
+.sheet .kv dt{color:#6E6A5C;letter-spacing:.06em;font-size:11.5px}
+
+/* --- v5.4 简历头：头像 + 联系方式 + 到岗信息 --- */
+.sheet-head__main{flex:1 1 340px;min-width:0}
+.sheet-photo{
+  width:clamp(84px,9vw,104px);height:auto;aspect-ratio:3/4;object-fit:cover;
+  border-radius:6px;border:1px solid var(--line,rgba(23,22,15,.12));background:#fff;
+  flex:0 0 auto;box-shadow:0 8px 20px rgba(23,22,15,.10);
+}
+.sheet-head .sheet-contact{
+  display:flex;flex-wrap:wrap;align-items:center;gap:0 7px;
+  font-size:12.5px;line-height:1.9;color:var(--ink-soft);letter-spacing:.01em;margin-top:10px;
+}
+.sheet-contact a{color:inherit;border-bottom:1px solid transparent;transition:.3s var(--ease,ease)}
+.sheet-contact a:hover{color:var(--ink);border-bottom-color:currentColor}
+.sheet-contact i{font-style:normal;color:#6E6A5C}
+.sheet-avail{
+  display:inline-block;margin-top:10px;font-size:12px;letter-spacing:.04em;
+  color:var(--accent-deep,#5E7A4B);background:rgba(94,122,75,.09);
+  border:1px solid rgba(94,122,75,.22);border-radius:999px;padding:3px 11px;
+}
+.sheet h2 em{font-style:normal;font-weight:400;font-size:10.5px;letter-spacing:.16em;color:#6E6A5C;margin-left:8px}
+.sheet .sub{font-size:12px;color:#6E6A5C;margin:2px 0 0}
+.sheet .entry+.entry{margin-top:16px}
+.sheet .entry .row b{font-size:13.2px;line-height:1.5}
+@media (max-width:560px){
+  .sheet-head{gap:12px;flex-wrap:nowrap;align-items:flex-start}
+  .sheet-head__main{flex:1 1 auto;min-width:0}
+  .sheet-photo{width:64px;order:2;margin-top:2px}
+  .sheet-head h1{font-size:30px}
+  .sheet-head .role{font-size:12px;letter-spacing:.12em}
+  .sheet-contact{gap:0 6px}
+  .sheet-contact i{display:none}
+}
+.print-bar .btn{white-space:nowrap}
+.print-bar{gap:10px}
 .print-bar{width:min(860px,100% - var(--pad)*2);margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.print-bar .hint{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.print-bar .hint{font-size:12px;color:#5A5548;letter-spacing:.04em}
 @media print{
   body{background:#fff}
   .nav,.nav-progress,.print-bar,.footer,.lb,body::after{display:none!important}
   .resume-page{padding:0;background:#fff}
   .sheet{box-shadow:none;width:100%;padding:0;border-radius:0}
-  @page{margin:14mm}
+  .sheet-head h1{font-size:30px}
+  .sheet-head .sheet-contact{font-size:11.6px;margin-top:6px}
+  .sheet-photo{width:72px;box-shadow:none}
+  .sheet-avail{font-size:11px;padding:2px 10px;margin-top:6px;color:#47643A;background:#EEF2E6;border-color:#CBD8BC}
+  .sheet section{margin-top:19px;break-inside:avoid}
+  .sheet h2{font-size:10.4px;margin-bottom:8px;padding-bottom:4px}
+  .sheet .row b{font-size:11.6px}
+  .sheet .row span{font-size:10.8px;color:#6B6757}
+  .sheet p,.sheet li{font-size:11.2px;line-height:1.62}
+  .sheet .entry+.entry{margin-top:13px}
+  .sheet li{margin-bottom:3px}
+  .sheet .kv{font-size:10.4px}
+  @page{margin:12mm}
 }
 
 /* ---------- 17. responsive ---------- */
@@ -639,7 +686,7 @@ body::after{
    ========================================================= */
 section[id], .p-hero{scroll-margin-top:96px}
 
-.p-back{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.04em;color:var(--muted);margin-bottom:clamp(28px,4vw,44px);transition:color .3s var(--ease)}
+.p-back{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.04em;color:#5A5548;margin-bottom:clamp(28px,4vw,44px);transition:color .3s var(--ease)}
 .p-back svg{width:14px;height:14px;transition:transform .35s var(--ease)}
 .p-back:hover{color:var(--ink)}
 .p-back:hover svg{transform:translateX(-4px)}

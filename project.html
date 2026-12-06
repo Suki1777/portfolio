@@ -4,10 +4,8 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>项目详情 · 徐诗淇</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/v4.css">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261207">
+<link rel="stylesheet" href="assets/css/v4.css?v=20261207">
 </head>
 <body class="p-page">
 
@@ -34,7 +32,7 @@
   <figcaption><span id="lbCount"></span> <b id="lbCap"></b></figcaption>
 </div>
 
-<script src="assets/js/projects.js"></script>
+<script src="assets/js/projects.js?v=20261207"></script>
 <script>
 (function () {
   var id = (new URLSearchParams(location.search)).get("p") || "shadeng";
@@ -132,6 +130,42 @@
     if (e.key === "ArrowLeft") show(at - 1);
   });
   document.title = P.title + " · 徐诗淇 portfolio";
+
+  /* 滚动入场：首屏整块递进，章节与图组依次浮现 */
+  (function reveal() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var queue = [];
+    function mark(el, delay) {
+      if (!el) return;
+      el.classList.add("reveal");
+      if (delay) el.style.transitionDelay = delay + "ms";
+      queue.push(el);
+    }
+    document.querySelectorAll(".p-hero > div > *, .p-hero > .p-meta").forEach(function (el, i) {
+      mark(el, Math.min(i * 70, 350));
+    });
+    mark(document.querySelector(".p-cover"), 60);
+    document.querySelectorAll(".p-sec").forEach(function (sec) {
+      mark(sec, 0);
+      sec.querySelectorAll(".step, .gal__i").forEach(function (el, i) {
+        mark(el, Math.min(i * 45, 360));
+      });
+    });
+    mark(document.querySelector(".p-next"), 0);
+
+    if (reduce || !("IntersectionObserver" in window)) {
+      queue.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    queue.forEach(function (el) { io.observe(el); });
+  })();
 })();
 </script>
 </body>
